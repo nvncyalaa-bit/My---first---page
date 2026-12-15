@@ -31,11 +31,21 @@
         text-decoration: none;
         font-weight: bold;
       }
+      button {
+        margin-top: 16px;
+        background: transparent;
+        color: #ffcc00;
+        border: 1px solid #ffcc00;
+        padding: 11px 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: bold;
+      }
     </style>
   </head>
   <body>
     <div class="card">
-      <h1>نانسي علاء</h1>
+      <h1 id="title">نانسي علاء</h1>
       <p>بتعلم برمجة ويب، وده أول مشروع ليا.</p>
       <ul>
         <li>HTML</li>
@@ -43,6 +53,14 @@
         <li>JavaScript</li>
       </ul>
       <a href="https://github.com/nvncyalaa-bit">شوف شغلي على GitHub</a>
+      <br>
+      <button onclick="changeTitle()">جرّبي تضغطي</button>
     </div>
+
+    <script>
+      function changeTitle() {
+        document.getElementById('title').textContent = 'أهلاً! أنا نانسي';
+      }
+    </script>
   </body>
 </html>
