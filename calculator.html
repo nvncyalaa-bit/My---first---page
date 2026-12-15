@@ -11,6 +11,7 @@
         border:1px solid #333; background:#0d0d0d; color:#fff; font-size:16px; box-sizing:border-box;
       }
       button { width:100%; padding:12px; background:#ffcc00; color:#111; border:none; border-radius:8px; font-size:16px; font-weight:bold; }
+      .op { margin-top:10px; background:#333; color:#ffcc00; }
       #result { margin-top:16px; font-size:20px; color:#ffcc00; }
     </style>
   </head>
@@ -19,15 +20,44 @@
     <div class="box">
       <input id="num1" type="number" placeholder="الرقم الأول">
       <input id="num2" type="number" placeholder="الرقم التاني">
-      <button onclick="calc()">اجمع</button>
+      <button onclick="add()">اجمع</button>
+      <button class="op" onclick="sub()">اطرح</button>
+      <button class="op" onclick="mul()">اضرب</button>
+      <button class="op" onclick="div()">اقسم</button>
       <div id="result"></div>
     </div>
+
     <script>
-      function calc() {
+      function add() {
         var a = document.getElementById('num1').value;
         var b = document.getElementById('num2').value;
-        var sum = Number(a) + Number(b);
-        document.getElementById('result').textContent = 'الناتج: ' + sum;
+        var r = Number(a) + Number(b);
+        document.getElementById('result').textContent = 'الناتج: ' + r;
+      }
+
+      function sub() {
+        var a = document.getElementById('num1').value;
+        var b = document.getElementById('num2').value;
+        var r = Number(a) - Number(b);
+        document.getElementById('result').textContent = 'الناتج: ' + r;
+      }
+
+      function mul() {
+        var a = document.getElementById('num1').value;
+        var b = document.getElementById('num2').value;
+        var r = Number(a) * Number(b);
+        document.getElementById('result').textContent = 'الناتج: ' + r;
+      }
+
+      function div() {
+        var a = document.getElementById('num1').value;
+        var b = document.getElementById('num2').value;
+        if (Number(b) === 0) {
+          document.getElementById('result').textContent = 'مش ممكن القسمة على صفر';
+        } else {
+          var r = Number(a) / Number(b);
+          document.getElementById('result').textContent = 'الناتج: ' + r;
+        }
       }
     </script>
   </body>
